@@ -207,8 +207,18 @@ body{margin:0;background:#edeeea}
 #el-f22 .ef-stat b{overflow-wrap:anywhere}
 #el-f22 .ef-spec h3{hyphens:auto}
 #el-f22 .ef-stage button.ef-pin{font-weight:600}
-#el-f22 .ef-levels button[aria-pressed=true]:hover{background:var(--active);color:var(--activeInk)}
+#el-f22 #ef-stage .ef-tools button[aria-pressed=true],
+#el-f22 #ef-stage .ef-levels button[aria-pressed=true],
+#el-f22 #ef-stage .ef-tools button[aria-pressed=true]:hover,
+#el-f22 #ef-stage .ef-levels button[aria-pressed=true]:hover{background:var(--active);color:var(--activeInk)}
+#el-f22 #ef-stage .ef-tools button:not([aria-pressed=true]):hover{background:var(--flHover);color:var(--floatInk)}
+#el-f22 #ef-stage .ef-levels{gap:4px}
+#el-f22 #ef-stage .ef-levels button{flex:none}
+#el-f22 .ef-number label{color:#202721}
+#el-f22 .ef-materials .ef-hint{margin-left:auto;order:4}
 #el-f22 .ef-stage.ef-dusk .ef-project-heading{color:#f4f5f2}
+#el-f22 .ef-tools :is(button,a):focus-visible{outline:2px solid #c89e0a}
+#el-f22 .ef-stage button.ef-pin[aria-pressed=true]{color:#202621;background:#f6cc36}
 #el-f22 .ef-nav nav button{font-weight:550}
 #el-f22 .ef-table td:first-child{white-space:nowrap}
 #el-f22 .ef-table td:nth-child(2){white-space:nowrap}
@@ -227,6 +237,7 @@ body{margin:0;background:#edeeea}
  #el-f22 .ef-footer{font-size:12px}
  #el-f22 .ef-table td:nth-child(3){overflow-wrap:anywhere}
 }
+@media(max-width:365px){#el-f22 #ef-stage .ef-levels button{padding-inline:5px;font-size:12px}}
 
 </style></head>
 <body>
@@ -926,6 +937,7 @@ function save(url,name){
 }
 function switchLevel(level,roofOff=false){
   s.level=level;s.noRoof=roofOff;s.detail=false;resetMotion();
+  if(roofOff&&positions[s.id].floor===1)s.id=13;
   if(level&&positions[s.id].floor&&positions[s.id].floor!==level)s.id=level===1?5:13;
   cameraHome();update();
 }
