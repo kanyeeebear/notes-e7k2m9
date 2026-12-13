@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><title>Villa F22 · ELWIDO</title>
+<style>
+#el-f22{--yellow:#f6cc36;--ink:#222923;--secondary:#606761;--line:#d9dcd6;--paper:#fff;--pale:#f3f4f1;--graphite:#202724;--ef-accent:#846005;--desk:#eeefeb;--contrast:#fff;--selected:#fff7d5;--muted:#f0f1ee;color-scheme:light;color:var(--ink);font:14px/1.45 "system-ui",Arial,sans-serif;background:var(--paper);width:100%;max-width:1800px;margin:0 auto;container-type:inline-size;isolation:isolate;text-align:left;position:relative;font-variant-numeric:tabular-nums}
+#el-f22 *{box-sizing:border-box}
+#el-f22 :where(h2,h3,p,dl,dd,figure){margin:0}
+#el-f22 [hidden]{display:none!important}
+#el-f22 :where(button,select,input){font:inherit;color:inherit;outline-offset:3px;letter-spacing:0;min-width:0}
+#el-f22 button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;background:none;border:none;gap:7px;min-height:38px;line-height:1.25;padding:0 10px;white-space:nowrap;border-radius:6px;text-decoration:none;transition:background-color .15s,color .15s}
+#el-f22 button:hover{background:var(--muted)}
+#el-f22 button:focus-visible,#el-f22 select:focus-visible{outline:2px solid #ba8200}
+#el-f22 button:disabled{opacity:.35;cursor:default}
+#el-f22 [data-ico]{display:inline-grid;place-items:center;flex:none;line-height:1}
+#el-f22 [data-ico] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#el-f22 .ef-nav{display:flex;align-items:center;gap:clamp(24px,6cqw,90px);padding:0 2.5%;min-height:64px;color:#f4f5f2;background:var(--graphite)}
+#el-f22 .ef-nav nav{display:flex;align-self:stretch;gap:clamp(14px,2.5cqw,42px)}
+#el-f22 .ef-word{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.085em;font-weight:760;line-height:1}
+#el-f22 .ef-symbol{width:21px;height:24px;display:block;border:2.4px solid var(--yellow);position:relative;transform:skewY(-8deg)}
+#el-f22 .ef-symbol:before{content:"";position:absolute;top:-2.3px;bottom:-2.3px;left:38%;width:2.5px;background:var(--yellow)}
+#el-f22 .ef-symbol:after{content:"";position:absolute;top:28%;left:38%;right:0;height:2.5px;background:var(--yellow)}
+#el-f22 .ef-nav nav button{padding:0 1px;position:relative;color:#bec6c1;font-size:14px;font-weight:500;letter-spacing:-.01em;border-radius:0}
+#el-f22 .ef-nav nav button:is(:hover,[aria-pressed=true]){background:none;color:white}
+#el-f22 .ef-nav nav button[aria-pressed=true]:after{content:"";position:absolute;height:3px;inset:auto 0 0;background:var(--yellow)}
+
+#el-f22 #ef-info{margin-left:auto;border-radius:50%;border:1px solid #78817b;min-height:28px;width:28px;font:italic 17px Georgia;flex:none}
+#el-f22 #ef-info:hover{background:#4c564e}
+#el-f22 .ef-studio{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,30cqw,394px);border-bottom:1px solid var(--line)}
+#el-f22 .ef-stage-wrap{display:flex;flex-direction:column;min-width:0;background:var(--desk)}
+#el-f22 .ef-stage{flex:1;position:relative;isolation:isolate;min-height:clamp(490px,46cqw,740px);overflow:hidden;--float:#fffffff0;--floatInk:#252b28;--flLine:#222b241f;--flHover:#fff;--active:#252b28;--activeInk:#ffffff;color:var(--floatInk)}
+#el-f22 .ef-stage.ef-dusk{--float:#212b31ee;--floatInk:#f5f5f3;--flLine:#56646a;--flHover:#414c53;--active:#f3f4f2;--activeInk:#1a2224;background:#292f36}
+#el-f22 #ef-canvas,#el-f22 #ef-pins{display:block;position:absolute;inset:0;width:100%;height:100%}
+#el-f22 #ef-canvas{touch-action:none;cursor:grab}
+#el-f22 #ef-canvas:active{cursor:grabbing}
+#el-f22 #ef-pins{pointer-events:none}
+#el-f22 .ef-pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);color:#263029;background:#ffffffee;border:1px solid #1b221c1c;min-height:24px;padding:4px 8px;line-height:1.05;font-size:12px;font-weight:640;letter-spacing:-.01em;box-shadow:0 2px 6px #0e1c1c1c;border-radius:5px}
+#el-f22 .ef-pin:is(:hover,[aria-pressed=true]){background:var(--yellow);color:#202621;border-color:#88670940;z-index:1}
+#el-f22 .ef-pin:after{content:"";position:absolute;inset:-7px -2px}
+#el-f22 .ef-project-heading{position:absolute;top:23px;left:28px;pointer-events:none}
+#el-f22 h2{font:550 32px/1.08 "system-ui",Arial,sans-serif;letter-spacing:-.038em}
+#el-f22 #ef-sub{font-size:13px;margin-top:7px;color:inherit;opacity:.74}
+#el-f22 .ef-tools{position:absolute;top:21px;right:22px;display:flex;gap:6px}
+#el-f22 .ef-stage :is(.ef-tools button,#ef-return),#el-f22 .ef-levels,#el-f22 .ef-orbit{background:var(--float);border:1px solid var(--flLine);box-shadow:0 2px 6px #13181208;border-radius:8px}
+#el-f22 .ef-tools button{width:39px;height:39px}
+#el-f22 .ef-tools button[aria-pressed=true]{background:var(--active);color:var(--activeInk)}
+#el-f22 .ef-levels,#el-f22 .ef-orbit,#el-f22 #ef-return{display:flex;align-items:center;position:absolute;bottom:20px;padding:3px;gap:2px}
+#el-f22 .ef-levels,#el-f22 #ef-return{left:22px}
+#el-f22 .ef-levels button,#el-f22 .ef-orbit button{min-height:34px;font-weight:500;font-size:13px;padding:6px 10px;border-radius:5px}
+#el-f22 .ef-stage button:not(.ef-pin):hover{background:var(--flHover);color:var(--floatInk)}
+#el-f22 .ef-levels button[aria-pressed=true]{background:var(--active);color:var(--activeInk)}
+#el-f22 .ef-orbit{right:22px}
+#el-f22 .ef-orbit button{width:32px;padding:0}
+#el-f22 .ef-orbit em{height:21px;border-left:1px solid var(--flLine)}
+#el-f22 #ef-return{font-size:13px;padding:9px 15px}
+#el-f22 .ef-materials{min-height:62px;display:flex;align-items:center;gap:18px;background:var(--pale);border-top:1px solid var(--line);padding:11px 24px}
+#el-f22 .ef-material-title{font-size:13px;font-weight:550}
+#el-f22 #ef-finish-name{color:var(--secondary);font-weight:400;margin-left:7px}
+#el-f22 #ef-finishes{display:flex;gap:3px}
+#el-f22 #ef-finishes button{padding:3px;min-height:31px;border:1px solid transparent;border-radius:50%}
+#el-f22 #ef-finishes button:before{content:"";width:23px;height:23px;display:block;background:var(--finish);border-radius:50%;border:1px solid #0002}
+#el-f22 #ef-finishes button[aria-pressed=true]{border-color:var(--ink)}
+#el-f22 .ef-link{color:var(--secondary);font-size:13px;font-weight:500}
+#el-f22 #ef-saveimage{order:5;margin-left:auto}
+#el-f22 .ef-hint{font-size:12px;color:var(--secondary);margin-left:auto}
+#el-f22 .ef-spec{min-width:0;padding:22px clamp(18px,2.1cqw,30px) 18px;border-left:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column}
+#el-f22 .ef-number{display:flex;align-items:center;gap:12px}
+#el-f22 .ef-number label{display:flex;position:relative;align-items:center}
+#el-f22 .ef-number label:after{content:"";position:absolute;right:10px;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);pointer-events:none}
+#el-f22 #ef-select{appearance:none;cursor:pointer;border:0;border-radius:5px;padding:6px 23px 6px 11px;color:#202721;background:var(--yellow);font-size:16px;font-weight:680;line-height:1.4;width:94px}
+#el-f22 #ef-select option{background:white;color:#202721}
+#el-f22 .ef-number>div{display:flex;margin-left:auto}
+#el-f22 .ef-number button{border:1px solid var(--line);border-radius:5px;min-height:33px;width:34px;padding:4px}
+#el-f22 .ef-number button+button{margin-left:5px}
+#el-f22 #ef-floor{font-size:13px;color:var(--secondary)}
+#el-f22 h3{margin:19px 0 4px;font-size:21px;letter-spacing:-.025em;line-height:1.19;font-weight:600}
+#el-f22 #ef-system{font-size:14px;color:var(--secondary)}
+#el-f22 .ef-sketch{height:154px;margin-top:10px;position:relative;background:var(--pale);border-radius:6px 6px 0 0}
+#el-f22 #ef-sketch{display:block;width:100%;height:100%}
+#el-f22 .ef-units{padding:1px 12px 5px;background:var(--pale);display:flex;align-items:center;justify-content:space-between;color:var(--secondary);font-size:12px;border-radius:0 0 6px 6px}
+#el-f22 #ef-unit{padding:0 2px;min-height:24px;font-weight:520;text-decoration:underline;text-underline-offset:3px}
+#el-f22 #ef-data{margin:12px 0 15px}
+#el-f22 .ef-stat{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+#el-f22 .ef-stat span{color:var(--secondary)}
+#el-f22 .ef-stat b{font-weight:550;text-align:right}
+#el-f22 #ef-actions{display:grid;grid-template-columns:1fr;gap:6px}
+#el-f22 .ef-primary,#el-f22 .ef-outline{width:100%;min-height:42px;font-size:14px;font-weight:550;gap:8px;border-radius:6px}
+#el-f22 .ef-primary{background:var(--ink);color:var(--paper)}
+#el-f22 .ef-primary:hover{background:var(--yellow);color:#151c15}
+#el-f22 .ef-outline{border:1px solid var(--line)}
+#el-f22 .ef-inline{display:flex;align-items:center;gap:8px}
+#el-f22 #ef-callout{color:var(--secondary);font-size:13px;line-height:1.48;margin-top:14px;overflow-wrap:anywhere}
+#el-f22 #ef-callout .ef-link{padding:5px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:flex;min-height:30px}
+
+#el-f22 .ef-footer{font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--secondary);padding:12px 2.5%;background:var(--paper);border-top:1px solid var(--line)}
+#el-f22 .ef-footer button{margin-left:auto;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:0}
+#el-f22 .ef-sheet{padding:clamp(18px,3cqw,40px);background:var(--paper);min-height:550px}
+#el-f22 .ef-sheet>p,#el-f22 dialog p{max-width:71ch;color:var(--secondary);line-height:1.6;margin:12px 0 20px}
+#el-f22 .ef-sheethead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+#el-f22 .ef-sheethead button{min-height:40px;border:1px solid var(--line);font-weight:500}
+#el-f22 .ef-table{width:100%;border-collapse:collapse;font-size:14px}
+#el-f22 .ef-table td,#el-f22 .ef-table th{border-bottom:1px solid var(--line);text-align:left;padding:12px 9px}
+#el-f22 .ef-table th{font-size:12px;font-weight:500;color:var(--secondary);background:var(--pale)}
+#el-f22 .ef-table tr[data-row]{cursor:pointer}
+#el-f22 .ef-table tr[data-row]:hover,#el-f22 .ef-table tr[data-row]:focus-within{background:var(--pale)}
+
+#el-f22 .ef-table td:first-child button{padding:3px 6px;min-height:32px;font-weight:600}
+
+
+
+
+
+
+
+
+
+
+
+#el-f22 dialog{max-width:min(530px,92vw);border:0;border-radius:8px;color:var(--ink);background:var(--paper);padding:30px}
+#el-f22 dialog::backdrop{background:rgba(19,25,22,.58)}
+#el-f22 .ef-close{float:right}
+#el-f22 dialog h2{font-size:27px}
+#el-f22 .ef-number button,#el-f22 .ef-tools button{flex-shrink:0}
+@media (prefers-color-scheme:dark){#el-f22{color-scheme:dark;--paper:#202823;--ink:#f4f4ec;--secondary:#b7bfb8;--line:#414b45;--pale:#2b332e;--selected:#4b4223;--ef-accent:#ffe170;--muted:#39433c}}
+@container (max-width:1010px){#el-f22 .ef-hint{display:none}#el-f22 .ef-levels{left:14px;bottom:14px}#el-f22 .ef-orbit{right:14px;bottom:14px}#el-f22 .ef-levels button{padding:6px 8px;font-size:12px}#el-f22 .ef-materials{gap:10px;padding:12px 14px}#el-f22 .ef-project-heading{left:18px}#el-f22 .ef-nav nav button{font-size:13px}}
+@container (min-width:761px) and (max-width:900px){#el-f22 .ef-orbit{bottom:66px}#el-f22 .ef-levels{right:14px}#el-f22 .ef-levels button{flex:1}#el-f22 .ef-material-title{font-size:0}#el-f22 #ef-finish-name{font-size:13px;margin-left:0}}
+@container (max-width:760px){
+ #el-f22 .ef-studio{display:flex;flex-direction:column}
+ #el-f22 .ef-nav{min-height:54px;gap:12px;padding:0 14px;flex-wrap:wrap}
+ #el-f22 .ef-nav nav{gap:16px;min-height:46px}
+ #el-f22 .ef-nav nav button{font-size:13px}
+ #el-f22 .ef-word{font-size:15px;gap:7px}
+ #el-f22 .ef-symbol{width:16px;height:20px}
+ #el-f22 .ef-stage{min-height:clamp(355px,74cqw,480px)}
+ #el-f22 .ef-project-heading{top:14px;left:14px}
+ #el-f22 .ef-tools{right:13px;top:14px}
+ #el-f22 .ef-tools button{width:38px}
+ #el-f22 .ef-project-heading h2{font-size:26px}
+ #el-f22 #ef-sub{margin-top:4px;font-size:12px}
+ #el-f22 .ef-levels{bottom:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 14px);width:max-content}
+ #el-f22 .ef-levels button{min-height:36px;flex:1}
+ #el-f22 .ef-orbit{right:12px;bottom:60px;min-height:36px;padding:0}
+ #el-f22 .ef-orbit button{min-height:35px;width:33px}
+ #el-f22 #ef-return{bottom:10px;left:12px}
+ #el-f22 .ef-materials{min-height:52px;gap:5px;justify-content:space-between;padding:7px 14px}
+ #el-f22 #ef-saveimage{margin-left:0;font-size:12px;padding:0}
+ #el-f22 #ef-finish-name{display:none}
+ #el-f22 .ef-spec{border:0;border-top:1px solid var(--line);padding:17px}
+ #el-f22 .ef-spec h3{font-size:20px;margin:12px 0 2px}
+ #el-f22 .ef-sketch{height:142px}
+ #el-f22 .ef-footer{flex-wrap:wrap;gap:0 12px;padding:10px 16px}
+ #el-f22 .ef-footer span:first-child{display:none}
+ #el-f22 .ef-table thead{display:none}
+ #el-f22 .ef-table tr{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;border-bottom:1px solid var(--line);gap:3px 12px;padding:12px 0}
+ #el-f22 .ef-table td{border:0;padding:1px 0;font-size:13px}
+ #el-f22 .ef-table td:nth-child(even){text-align:right}
+ #el-f22 .ef-table td:nth-child(n+3){color:var(--secondary);font-size:12px}
+ 
+ 
+ 
+ #el-f22 .ef-sheet h2{font-size:25px}
+}
+@container (max-width:540px){#el-f22 .ef-nav{padding-top:11px;gap:0 12px}#el-f22 .ef-nav nav{order:4;width:100%;justify-content:space-between;gap:8px}#el-f22 .ef-nav nav button{font-size:13px}#el-f22 .ef-number button{width:40px;min-height:38px}#el-f22 .ef-stage{min-height:clamp(345px,90cqw,432px)}#el-f22 #ef-finishes button:before{width:21px;height:21px}}
+@container (max-width:350px){#el-f22 .ef-material-title{display:none}#el-f22 .ef-levels button{padding:6px 5px}#el-f22 .ef-nav nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#el-f22 *{transition:none!important}}
+
+
+
+
+
+
+
+
+#el-f22 #ef-callout small{display:block;margin-top:9px;font-size:12px}
+#el-f22 #ef-about form{margin:0}
+
+#el-f22 .ef-page{min-width:0}
+#el-f22 .ef-nav nav button:focus-visible{outline-color:#fff}
+#el-f22 .ef-inline button{flex:1;min-width:0}
+#el-f22 .ef-sketch{max-width:100%}
+#el-f22 .ef-project-heading h2{color:inherit}
+#el-f22 .ef-spec h3,#el-f22 .ef-sheet h2,#el-f22 .ef-sheet h3{color:var(--ink)}
+#el-f22 .ef-stage button:focus-visible{outline-color:#b37f0a}
+#el-f22 .ef-stage:not(.ef-dusk){background:#efefe9}
+#el-f22 .ef-stage:not(.ef-dusk) .ef-project-heading{color:#222924}
+@container(max-width:540px){}
+#el-f22 .ef-lead{position:absolute;width:1px;background:#ffffff;box-shadow:1px 0 #282c2777;pointer-events:none}
+#el-f22 .ef-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:18px 0 12px}
+#el-f22 .ef-pair>div{background:var(--pale);padding:16px 12px 8px;text-align:center;min-width:0}
+#el-f22 .ef-pair canvas{width:100%;height:clamp(165px,27cqw,310px);display:block}
+#el-f22 .ef-pair select{width:100%;max-width:166px;padding:8px 12px;border:1px solid var(--line);background:var(--paper);border-radius:5px;font-weight:600;font-size:16px}
+#el-f22 .ef-pair button{color:var(--secondary);font-size:13px}
+#el-f22 .ef-diff{display:grid;grid-template-columns:1fr 1fr;gap:1px 15px;padding:9px 0;text-align:center;border-bottom:1px solid var(--line);align-items:center}
+#el-f22 .ef-diff b{font-weight:520}
+#el-f22 .ef-diff span{grid-column:1/-1;font-size:12px;color:var(--secondary)}
+#el-f22 .ef-highlight b:last-child{background:var(--selected);color:var(--ef-accent);justify-self:center;padding:1px 7px;border-radius:3px}
+#el-f22 #ef-compare .ef-delta{font-size:16px;font-weight:520;color:var(--ink);margin:22px auto 0;text-align:center}
+#el-f22 .ef-pair,#el-f22 .ef-compare-grid{max-width:1040px;margin-inline:auto}
+@container (max-width:670px){#el-f22 .ef-nav{padding-top:10px;gap:0 8px}#el-f22 .ef-nav nav{order:4;width:100%;justify-content:space-between;gap:6px}#el-f22 .ef-nav nav button{font-size:13px}#el-f22 .ef-diff b{font-size:13px}}
+@container (max-width:405px){#el-f22 .ef-nav nav button{font-size:12px;gap:4px}#el-f22 .ef-nav nav{flex-wrap:wrap;gap:0 7px}#el-f22 .ef-nav{padding-inline:10px}#el-f22 .ef-pair>div{padding-inline:4px}#el-f22 .ef-stage button.ef-pin{padding:4px 6px;font-size:11px}}
+@container (max-width:355px){#el-f22 .ef-nav nav{justify-content:flex-start;gap:0 13px}#el-f22 .ef-nav nav button{min-height:40px}#el-f22 .ef-material-title{display:none}#el-f22 .ef-spec{padding:14px}#el-f22 .ef-sheet{padding:14px}}
+body{margin:0;background:#edeeea}
+#el-f22 .ef-stage-wrap{min-height:min(850px,calc(100dvh - 128px))}
+#el-f22 .ef-word{color:#f4f5f2;text-decoration:none;min-height:44px}
+#el-f22 .ef-home{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px;color:inherit}
+#el-f22 #ef-canvas:focus-visible{outline:2px solid #a77900;outline-offset:-3px}
+#el-f22 .ef-sketch{height:clamp(160px,20vh,215px)}
+#el-f22 .ef-stat span{flex-shrink:0}
+#el-f22 .ef-stat b{overflow-wrap:anywhere}
+#el-f22 .ef-spec h3{hyphens:auto}
+#el-f22 .ef-stage button.ef-pin{font-weight:600}
+#el-f22 .ef-levels button[aria-pressed=true]:hover{background:var(--active);color:var(--activeInk)}
+#el-f22 .ef-stage.ef-dusk .ef-project-heading{color:#f4f5f2}
+#el-f22 .ef-nav nav button{font-weight:550}
+#el-f22 .ef-table td:first-child{white-space:nowrap}
+#el-f22 .ef-table td:nth-child(2){white-space:nowrap}
+@media(prefers-color-scheme:dark){body{background:#19211e}}
+@media(max-width:760px){
+ #el-f22 .ef-stage-wrap{min-height:0}
+ #el-f22 .ef-sketch{height:154px}
+ #el-f22 .ef-spec{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #el-f22 #ef-actions{order:1;margin-top:12px}
+ #el-f22 .ef-sketch,#el-f22 .ef-units,#el-f22 #ef-data,#el-f22 #ef-callout{order:2}
+ #el-f22 .ef-views{display:none}
+ #el-f22 .ef-nav nav{gap:18px}
+ #el-f22 .ef-nav nav button{min-height:44px;font-size:14px}
+ #el-f22 .ef-stat{font-size:14px}
+ #el-f22 .ef-materials{gap:4px}
+ #el-f22 .ef-footer{font-size:12px}
+ #el-f22 .ef-table td:nth-child(3){overflow-wrap:anywhere}
+}
+
+</style></head>
+<body>
+<div id="el-f22" lang="ru">
+  <header class="ef-nav">
+    <a class="ef-word" href="index.html" aria-label="ELWIDO · Рабочие инструменты"><span class="ef-symbol" aria-hidden="true"></span>ELWIDO</a>
+    <nav aria-label="Проект">
+      <button data-route="project" aria-pressed="true">Объект</button>
+      <button data-route="schedule" aria-pressed="false">Все окна</button>
+      <button data-route="compare" aria-pressed="false">Сравнить</button>
+    </nav>
+    <button id="ef-info" aria-label="О проекте" title="О проекте">i</button>
+  </header>
+  <div class="ef-page">
+    <div class="ef-studio" id="ef-project">
+      <section class="ef-stage-wrap">
+        <div class="ef-stage" id="ef-stage">
+          <canvas tabindex="0" id="ef-canvas" aria-label="Villa F22, поворотная трёхмерная модель"></canvas>
+          <div id="ef-pins"></div>
+          <div class="ef-project-heading"><h2 id="ef-title">Villa F22</h2><div id="ef-sub">Эскизная модель</div></div>
+          <div class="ef-tools">
+            <button id="ef-light" aria-label="Вечерний свет" title="Сменить освещение" aria-pressed="false"><span data-ico="moon"></span></button>
+            <button id="ef-marks" aria-label="Метки окон" title="Метки окон" aria-pressed="true"><span data-ico="tags"></span></button>
+          </div>
+          <div class="ef-levels" id="ef-levels" role="group" aria-label="Этаж">
+            <button data-level="0" aria-pressed="true">Весь дом</button>
+            <button data-level="1" aria-pressed="false">1 этаж</button>
+            <button data-level="2" aria-pressed="false">2 этаж</button>
+            <button id="ef-roof" title="Снять кровлю" aria-pressed="false">Без крыши</button>
+          </div>
+          <button id="ef-return" hidden>К вилле</button>
+          <div class="ef-orbit" aria-label="Ракурс">
+            <button data-cam="left" aria-label="Повернуть влево" title="Повернуть влево"><span data-ico="left"></span></button>
+            <button data-cam="right" aria-label="Повернуть вправо" title="Повернуть вправо"><span data-ico="right"></span></button>
+            <em></em><button data-cam="minus" aria-label="Отдалить"><span data-ico="minus"></span></button>
+            <button data-cam="plus" aria-label="Приблизить"><span data-ico="plus"></span></button>
+            <button data-cam="reset" aria-label="Сбросить ракурс" title="Сбросить ракурс"><span data-ico="reset"></span></button>
+          </div>
+        </div>
+        <div class="ef-materials">
+          <div class="ef-material-title">Цвет рам <span id="ef-finish-name"></span></div><div id="ef-finishes" role="group" aria-label="Цвет всех рам"></div>
+          <button id="ef-saveimage" class="ef-link"><span data-ico="download"></span>Снимок</button>
+          <span class="ef-hint">Потяни, чтобы повернуть дом</span>
+        </div>
+      </section>
+      <aside class="ef-spec">
+        <div class="ef-number">
+          <label><select id="ef-select" aria-label="Марка конструкции"></select></label>
+          <span id="ef-floor"></span>
+          <div><button id="ef-prev" aria-label="Предыдущая марка"><span data-ico="prev"></span></button><button id="ef-next" aria-label="Следующая марка"><span data-ico="next"></span></button></div>
+        </div>
+        <h3 id="ef-name"></h3><div id="ef-system"></div>
+        <div class="ef-sketch"><canvas id="ef-sketch" aria-label="Эскиз выбранного изделия, вид с улицы"></canvas></div>
+        <div class="ef-units"><span>Вид с улицы</span><button id="ef-unit" aria-label="Сменить единицы измерения">мм / in</button></div>
+        <div id="ef-data" aria-live="polite"></div>
+        <div id="ef-actions"></div>
+        <div id="ef-callout"></div>
+      </aside>
+    </div>
+    <section id="ef-schedule" class="ef-sheet" hidden></section>
+    <section id="ef-compare" class="ef-sheet" hidden></section>
+  </div>
+  <footer class="ef-footer">
+    <span>Villa F22 · Демонстрационная модель</span><span id="ef-total"></span>
+    <button id="ef-source">Как собрана модель</button>
+  </footer>
+  <dialog id="ef-about">
+    <form method="dialog"><button aria-label="Закрыть" class="ef-close"><span data-ico="x"></span></button></form>
+    <h2>Villa F22</h2>
+    <p>Поверни виллу пальцем или мышью. Выбери метку на фасаде или открой раздел «Все окна». Для изменения масштаба используй кнопки или жест двумя пальцами.</p>
+    <p>В режиме «Без крыши» видно верхний этаж. Кнопки «1 этаж» и «2 этаж» показывают каждый уровень отдельно. Вернуться к исходному виду можно кнопкой «Весь дом».</p>
+    <p>Архитектура, размеры и механика открывания показаны условно. На схемах конструкции видны со стороны улицы. Площадь рассчитана по внешнему габариту модели.</p>
+    <a class="ef-home" href="index.html">К рабочим инструментам</a>
+  </dialog>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const iconMarkup={"left":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>","right":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/></svg>","prev":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m15 18-6-6 6-6\"/></svg>","next":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m9 18 6-6-6-6\"/></svg>","plus":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>","minus":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/></svg>","tags":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/></svg>","moon":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg>","sun":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>","reset":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/></svg>","x":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg>","download":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>","expand":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M19 13v6h-6\"/><path d=\"M5 11V5h6\"/><path d=\"m5 5 14 14\"/></svg>"};
+// Nominal dimensions for the interactive illustration, independent of the production data.
+const sliding='Подъёмно-раздвижная дверь',fixed='Глухое окно',wall='Фасадное остекление',vent='Поворотно-откидное окно',door='Распашная дверь';
+const positions=[
+  [1,fixed,550,3000,-1,'Два узких окна по сторонам входа. Выбери вид со стороны улицы, чтобы увидеть их вместе.'],
+  [1,wall,4400,3000,-1,'Входная группа с несколькими неподвижными секциями.',[1700,500,500,1700]],
+  [1,sliding,2300,3100,0,'Левая панель сдвигается вправо, освобождая проход.'],
+  [1,wall,2300,2800,-1,'Боковое остекление продолжается вдоль террасы. Поверни дом, чтобы увидеть угол.'],
+  [1,wall,5100,2800,-1,'Широкая конструкция с двумя неподвижными полями и центральной стойкой.',[2550,2550]],
+  [1,sliding,4400,2900,0,'Выход из гостиной на террасу. Сдвинь левую панель или рассмотри дверь отдельно.'],
+  [1,sliding,4200,2900,1,'Боковой выход на террасу. При взгляде с улицы правая панель сдвигается влево.'],
+  [1,fixed,3600,700,-1,'Горизонтальное окно под навесом. Лучше всего его видно с уровня террасы.'],
+  [2,vent,2400,2250,1,'При взгляде с улицы открывается правая створка. Попробуй поворот и откидывание.',[1350,1050]],
+  [2,vent,1500,2250,0,'Левая створка открывается внутрь. Узкая секция справа остаётся неподвижной.',[1050,450]],
+  [2,sliding,2300,3000,0,'Раздвижная дверь ведёт на небольшой балкон.'],
+  [2,fixed,2500,3000,-1,'Неподвижная часть углового остекления. На соседнем фасаде расположена раздвижная дверь В-13.'],
+  [2,sliding,2550,3000,1,'Раздвижная дверь на углу второго этажа. Неподвижная часть угла обозначена В-12.'],
+  [2,sliding,4400,3000,1,'Верхняя дверь на террасу. Сравни её с В-6 на первом этаже.'],
+  [0,wall,2500,6700,-1,'Остекление на высоту двух этажей. Поперечная полоса проходит на уровне перекрытия.'],
+  [1,door,1050,3000,0,'Входная дверь рядом с неподвижными полями В-2.'],
+  [1,door,1000,2800,0,'Боковая дверь в одноэтажной части виллы.']
+].map(([floor,type,w,h,active,lesson,widths],i)=>({
+  i,mark:i<15?'В-'+(i+1):'ДЗ-'+(i-14),floor,type,w,h,active,lesson,qty:i===0?2:1,
+  widths:widths||(type===sliding?[w/2,w/2]:[w]),rows:i===14?[3100,600,3000]:[h],area:w*h/1e6
+}));
+const placements=[
+ [0,2,7.18,-1,.02],[0,2,7.18,3.62,.02],[1,2,9.26,-2.5,0],[15,2,9.26,.225,0],
+ [2,2,7.18,-5.99,0],[3,1,7.2,-6.04,.02],[4,0,7.25,4.58,.02],[5,0,7.25,-.43,.02],
+ [6,3,7.2,5.01,.02],[7,0,1.28,-10.46,2.17],
+ [8,2,6.31,4.79,4.46],[9,2,6.31,1.69,4.46],[10,2,6.31,-5.94,3.73],
+ [11,1,7.2,-5.96,3.73],[12,0,7.25,5.87,3.73],[13,0,7.25,-.08,3.73],
+ [14,1,8.27,.53,.025],[16,3,13.15,-.57,.025]
+];
+const surface=i=>placements.find(v=>v[0]===i);
+const finishes=[['Графит',0x393e3d],['Бронза',0x906949],['Серебро',0xa5a9a7],['Молочный',0xeee9db]];
+const floorOf=p=>p.floor===0?'Оба этажа':p.floor+' этаж';
+const fmt=(n,d=0)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const dim=(n,us)=>us?fmt(n/25.4,1)+'″':fmt(n);
+const sizeText=(p,us)=>dim(p.w,us)+' × '+dim(p.h,us)+(us?'':' мм');
+const areaText=(v,us)=>fmt(v*(us?10.76391:1),2)+(us?' ft²':' м²');
+const operation=p=>p.type===sliding?(p.active===0?'Сдвиг вправо':'Сдвиг влево'):p.type===vent?'Поворот и откидывание':p.type===door?'Поворот':'Без открывания';
+
+// Coordinates in metres. Axes follow the terrace facade (normal +Z).
+function makeScene(s) {
+  const tris=[],pins=[],active=s.id;
+  let seed=88391;
+  const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const stucco=0xeee8da,limestone=0xd6cebd,slate=0x515755,edge=0x434943,oak=0xa5774c,shadow=0x5b5951,
+    frame=finishes[s.finish][1],stone=0xddd7ca,soffit=0xc5a782,scoria=0xbeb9ae,inner=0xede6d7;
+  const top=s.level!==1,lower=s.level!==2,full=s.level===0,night=s.night,detail=s.detail;
+  let apply=null,mark=-1;
+  function tri(a,b,c,col,kind=0) {tris.push([a,b,c,col,mark,kind])}
+  function quad(a,b,c,d,col,kind=0){tri(a,b,c,col,kind);tri(a,c,d,col,kind)}
+  function box(x,y,z,w,h,d,col,kind=0){
+    if(w<=0||h<=0||d<=0)return;
+    const l=x-w/2,r=x+w/2,a=y-h/2,b=y+h/2,f=z+d/2,k=z-d/2;
+    let v=[[l,a,k],[r,a,k],[r,b,k],[l,b,k],[l,a,f],[r,a,f],[r,b,f],[l,b,f]];
+    if(apply)v=v.map(apply);
+    for(const ids of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]])quad(v[ids[0]],v[ids[1]],v[ids[2]],v[ids[3]],col,kind);
+  }
+  const slab=(x1,x2,z1,z2,b,t,col,k=0)=>box((x1+x2)/2,(b+t)/2,(z1+z2)/2,x2-x1,t-b,z2-z1,col,k);
+  const plane=(x,y,z,q)=>[[x,y,z],[z,y,-x],[-x,y,-z],[-z,y,x]][q];
+  function local(q,n,fn){const before=apply;apply=([x,y,z])=>plane(x,y,z+n,q);fn();apply=before}
+  function wallAt(q,n,lo,hi,low,high,col=stucco,batten=false,openings=true){
+    const items=openings?placements.filter(([i,k,m])=>k===q&&m===n&&positions[i].floor===(low<3?1:2)).sort((a,b)=>a[3]-b[3]):[];
+    local(q,n,()=>{
+      const span=(a,b,start,end)=>{
+        if(end-start<.005||b-a<.005)return;
+        slab(a,b,-.26,0,start,end,col);
+        if(batten&&b-a>.08){
+          const count=Math.ceil((b-a)/.135),step=(b-a)/count;
+          for(let i=0;i<count;i++)box(a+step*(i+.5),(start+end)/2,.024,step*.68,end-start,.058,[0xae8059,0xb68a61,0x98704f,0xbe8e62][i%4],3);
+        }
+      };
+      let u=lo;
+      for(const [i,k,m,c,y]of items){
+        const p=positions[i],a=c-p.w/2000,b=c+p.w/2000;
+        if(c<lo||c>hi)continue;
+        span(u,a,low,high);span(a,b,low,y);span(a,b,y+p.h/1000,high);u=b;
+      }
+      span(u,hi,low,high);
+    });
+  }
+  function unit(i,q,n,c,y,forDetail=false){
+    const p=positions[i],w=p.w/1000,h=p.h/1000,ls=p.type===sliding,open=i===active?s.open:0;
+    mark=i;
+    const before=apply;
+    apply=([u,v,t])=>plane(c+u,v+y,n+t,q);
+    const face=forDetail?.065:.08;
+    const rail=(x,y,z,ww,hh,th,depth,col)=>{
+      box(x,y+hh/2-th/2,z,ww,th,depth,col);box(x,y-hh/2+th/2,z,ww,th,depth,col);
+      for(const dir of [-1,1])box(x+dir*(ww-th)/2,y,z,th,hh-2*th,depth,col);
+    };
+    rail(0,h/2,-.066,w,h,face,.145,frame);
+    const rows=p.rows.map(v=>v/1000);
+    let bottom=0;
+    for(let row=0;row<rows.length;row++){
+      const rh=rows[row];let left=-w/2;
+      p.widths.forEach((m,j)=>{
+        const colW=m/1000,cx=left+colW/2,cy=bottom+rh/2,move=j===p.active;
+        const z=ls?(move?.04:-.035):0,th=move?.075:.045;
+        const anchor=apply;
+        if(move&&open){
+          const direction=j===0?1:-1;
+          if(ls)apply=([x,v,t])=>anchor([x+direction*(colW-.16)*open,v+.012*open,t]);
+          else {
+            const origin=left+((i===8||i===15)?0:colW),sign=origin===left?1:-1;
+            const a=open*1.15*sign;
+            if(p.type===vent&&s.tilt)apply=([x,v,t])=>anchor([x,v*Math.cos(open*.175)+t*Math.sin(open*.175),-v*Math.sin(open*.175)+t*Math.cos(open*.175)]);
+            else apply=([x,v,t])=>anchor([origin+(x-origin)*Math.cos(a)+t*Math.sin(a),v,-(x-origin)*Math.sin(a)+t*Math.cos(a)]);
+          }
+        }
+        const fw=colW-.025,fh=rh-.02;
+        rail(cx,cy,z,fw,fh,th,.067,frame);
+        rail(cx,cy,z+.002,fw-2*th+.002,fh-2*th+.002,.014,.045,0x222b2d);
+        const glw=fw-2*th-.021,glh=fh-2*th-.021;
+        box(cx,cy,z,glw,glh,.024,night?0xe6b678:0x709396,i===14&&row===1?0:1);
+        if(move){
+          const handleX=cx+((ls?j===0:i===9||i===16)?-1:1)*(fw/2-th*.56);
+          box(handleX,cy,z+.057,.026,.28,.044,0xc6b69f);
+          box(handleX,cy,z+.081,.022,.205,.023,0x494843);
+        }
+        apply=anchor;
+        left+=colW;
+      });
+      bottom+=rh;
+    }
+    if(i===active&&!forDetail&&s.labels){
+      rail(0,h/2,.035,w+.028,h+.028,.042,.036,0xf3c244);
+    }
+    pins.push({id:i,p:apply([0,h*(i===14?.61:.53),.13]),q,n});
+    apply=before;mark=-1;
+  }
+  if(detail){
+    const p=positions[active];
+    unit(active,0,0,0,0,true);
+    return {tris,pins,center:[0,p.h/2000,0],size:Math.max(p.w,p.h)/1000};
+  }
+  // Base, terraces, paved paths. Materials and landscaping are illustrative.
+  const lightStone=0xe1ddcf;
+  slab(-16.7,11.95,-12.2,13.7,-.44,-.23,0xb1ad9f);
+  slab(-16.7,11.95,-12.2,13.7,-.23,-.155,0xdbd6c9);
+  slab(-16.65,11.9,-12.15,13.65,-.155,-.12,0xabb297,2);
+  slab(-13.5,8.45,-9.8,8.05,-.14,-.06,scoria);
+  slab(-13.25,9.22,1.15,11.58,-.065,-.015,0xd5c9b9);
+  for(let x=-13.2;x<9.1;x+=.282)box(x,-.008,9.45,.272,.02,4.24,(rnd()>.5?0xc8b195:0xd3bda1),3);
+  for(let z=1.33;z<7.4;z+=.29)box(-10.15,-.008,z,6.08,.02,.281,0xceba9e,3);
+  for(let i=0;i<3;i++)slab(-3.7,3.7,11.56+i*.34,11.90+i*.34,-.115,-.026-i*.035,limestone);
+  for(let j=0;j<11;j++)slab(-15.25,-13.75,-10.2+j*1.87,-8.55+j*1.87,-.12,-.065,stone);
+  for(let i=0;i<6;i++)slab(-13.36+i*1.23,-12.16+i*1.23,-12.2,-9.14,-.12,-.045,scoria);
+  for(let i=0;i<4;i++)slab(-.83,4.85,-12.15+i*.75,-11.45+i*.75,-.12,-.055,lightStone);
+  for(let i=0;i<9;i++)slab(8.43,9.65,-8.31+i*1.64,-6.8+i*1.64,-.12,-.052,limestone);
+  // Cypress and planting on the study model.
+  function bush(x,y,z,w,h,c,seg=8){
+    const rings=[];
+    for(let j=0;j<5;j++){
+      const a=j*Math.PI/4,r=Math.sin(a)*w*.5*(.89+.17*rnd());
+      const ring=[];
+      for(let i=0;i<seg;i++){const t=i/seg*Math.PI*2+(j%2)*.35,d=r*(.85+.3*rnd());
+        ring.push([x+Math.cos(t)*d,y+h*(1-Math.cos(a))/2,z+Math.sin(t)*d]);}rings.push(ring);
+    }
+    for(let j=1;j<rings.length;j++)for(let i=0;i<seg;i++){const a=(i+1)%seg;quad(rings[j-1][i],rings[j][i],rings[j][a],rings[j-1][a],c,2);}
+  }
+  function tree(x,z,h){
+    box(x,h*.32,z,.13,h*.65,.13,0x7a644f);
+    for(let j=0;j<9;j++){
+      const a=j*2.3999,r=h*(j===0?0:.15)*(.7+.35*rnd());
+      bush(x+r*Math.cos(a),h*(.49+rnd()*.19),z+r*Math.sin(a),h*(.26+rnd()*.23),h*(.26+rnd()*.27),[0x748363,0x88936b,0x96a176,0x6c7f5c][j%4],7);
+    }
+  }
+  for(const [x,z,h] of [[-15.25,8.9,3.45],[-15.1,-5.4,3.1],[10.25,-8.2,4.1],[10.37,4.2,2.2],[-8.7,12.52,2.1]])tree(x,z,h);
+  for(let i=0;i<26;i++)bush(-16.2+i*1.03,-.21,13.14,.76+rnd()*.46,.32+rnd()*.43,0x738365,5);
+  for(let i=0;i<14;i++)bush(11.25,-.15,-10.9+i*1.08,.8+rnd()*.42,.65+rnd()*.5,0x697a5e,5);
+  function planters(x,z,w,d){
+    box(x,.16,z,w,.36,d,0xa29e90);
+    for(let j=0;j<Math.ceil(w/.57);j++)bush(x-w/2+.25+j*.55,.26,z,.61,.49+rnd()*.4,0x6b8053,6);
+  }
+  planters(-10.74,11.33,3.6,.7);planters(6.78,11.25,3.2,.67);
+  function dining(x,z,y,length){
+    slab(x-.56,x+.56,z-length/2,z+length/2,y+.72,y+.79,0xb18e68);
+    for(const dir of [-1,1]){box(x,y+.36,z+dir*(length/2-.28),.87,.72,.10,0x564f47);
+      for(let j=-1;j<=1;j++){
+        box(x+.94*dir,y+.24,z+j*.83,.48,.48,.55,0xd4cabb);box(x+1.17*dir,y+.54,z+j*.83,.09,.6,.56,0x8f765e);
+      }
+    }
+  }
+  function sofa(x,z,y){
+    box(x,y+.25,z,3.22,.5,1.05,0xc3bbab);
+    box(x,y+.6,z-.48,3.22,.62,.20,0xded5c4);
+    for(const a of [-1,0,1])box(x+.99*a,y+.525,z,.957,.18,.8,0xe9e4d8);
+    for(const a of [-1,1])box(x+1.55*a,y+.49,z,.20,.47,1.05,0xcac1ae);
+    box(x,y+.22,z+1.56,1.79,.44,.8,0xa3896c);
+  }
+  dining(-10.7,4.95,.008,2.79);
+  function openingFloor(f){for(const [i,q,n,c,y] of placements)if(positions[i].floor===f)unit(i,q,n,c,y)}
+  if(lower){
+    slab(-7.2,7.2,-7.18,7.25,-.16,.01,lightStone);slab(-13.15,-7.18,-9.26,1.28,-.175,0,scoria);
+    slab(-.795,4.8,-9.26,-7.15,-.14,.01,limestone);
+    wallAt(0,7.25,-7.2,7.2,0,3.23);wallAt(1,7.2,-7.18,-.79,0,3.23);
+    wallAt(1,7.2,1.85,7.18,0,3.23,oak,true);
+    for(const z of [-1.88,.82])box(7.67,1.62,z,1.17,3.24,.14,slate);
+    wallAt(3,7.2,1.27,7.25,0,3.23);wallAt(0,1.28,-13.15,-7.2,0,3.23);
+    wallAt(3,13.15,-9.26,1.28,0,3.23);
+    wallAt(2,7.18,-7.2,-4.78,0,3.23);wallAt(2,7.18,.79,5.82,0,3.23);
+    wallAt(2,9.26,-4.78,.795,0,3.23);
+    slab(4.63,4.8,-9.26,-7.17,0,3.23,oak);slab(-.795,-.635,-9.26,-7.17,0,3.23,stucco);
+    slab(-13.15,-5.71,-9.26,-9.07,0,3.23,stucco);
+    slab(-5.96,-5.7,-9.26,-7.15,0,3.23,stucco);
+    slab(-5.96,-5.7,-7.18,-5,0,3.23,stucco);
+    for(let j=0;j<14;j++)box(-9.57,.095+j*.189,-9.29,5.89,.18,.069,0x796d5a,3);
+    for(let j=0;j<5;j++)box(-12.15+j*1.29,2.12,-9.33,1.1,.29,.055,0x414d51,1);
+    openingFloor(1);
+    // Interior partition lines are schematic. Gaps are deliberate door openings.
+    for(const [x1,x2,z1,z2]of [[-7.18,-6.95,-9.16,1.25],[-6.98,-4.28,-2,-1.8],[-3.32,4.88,-2,-1.8],[4.8,4.97,-7.2,-4.7],[4.8,4.97,-3.75,.18],[-7.1,1.22,-4.8,-4.62],[2.24,4.93,-4.8,-4.62],[-1.6,-1.44,-4.62,-1.92],[1.38,1.54,-4.62,-1.92],[-3.6,-3.42,-4.64,-1.94],[.93,2.75,.51,.69]]){
+      slab(x1,x2,z1,z2,.01,2.83,inner);
+    }
+    for(let i=0;i<12;i++)box(4.45+i*.27,.083+i*.153,-.8,.27,.165+i*.306,1.21,0xbba88f);
+    sofa(3.3,3.0,.01);dining(-4.2,3.97,.01,3.28);
+    box(-1.24,.52,3.42,1.06,1.02,4.1,limestone);
+    box(-1.24,1.065,3.42,1.17,.08,4.19,0xf4f0e7);
+    box(-.8,.33,-6.18,4.94,.66,.78,0xb3a28a);
+    for(const [x,z]of [[-12.7,11.23],[-2.3,11.23],[7.55,11.23],[-12.8,1.89]]){
+      box(x,1.595,z,.113,3.2,.113,edge);box(x,.095,z,.17,.19,.17,slate);
+    }
+    for(let j=0;j<14;j++)box(-12.82,1.582,4.17+j*.31,.14,3.16,.115,oak);
+  }
+  if(full){
+    slab(-13.82,8.03,-9.94,1.86,3.17,3.43,limestone);
+    slab(-13.82,-7.12,1.86,11.54,3.17,3.43,limestone);
+    slab(-7.2,7.2,-7.26,7.31,3.17,3.74,stone);
+    slab(-7.2,8.08,7.24,11.54,3.17,3.57,stucco);
+    slab(-13.89,-7.15,-9.95,2.04,3.43,3.52,0x85877f);
+    slab(-13.88,-7.16,1.8,11.52,3.43,3.52,0x85877f);
+    slab(-7.25,8.08,-9.97,-6.26,3.43,3.53,0x878884);
+    for(let j=0;j<15;j++)box(-13.75+j*.455,3.53,.73,.026,.04,21.42,0x666b67);
+    for(let j=0;j<30;j++)box(-7.1+j*.51,3.54,-8.1,.036,.045,3.61,0x696f6a);
+    slab(-13.94,8.10,-10.04,-9.9,3.38,3.56,slate);
+    slab(-13.95,-13.8,-10.04,11.59,3.38,3.56,slate);
+    slab(-13.94,8.11,11.48,11.63,3.32,3.56,slate);
+    for(let i=0;i<5;i++)box(-9.38,3.61+i*.16,-5.7,1-i*.035,.15,.8-i*.035,slate);
+  }
+  if(top){
+    slab(-6.38,7.2,-6.31,7.25,3.54,3.74,lightStone);
+    slab(-2.6,8.08,7.24,11.54,3.54,3.73,limestone);
+    slab(4.57,7.58,-8.2,-6.29,3.54,3.74,limestone);
+    wallAt(0,7.25,-6.38,7.2,3.73,7.02,shadow,true);wallAt(2,6.31,-7.2,6.38,3.73,7.02,shadow,true);
+    wallAt(1,7.2,-7.25,-.79,3.73,7.02,shadow,true);wallAt(1,7.2,1.85,6.31,3.73,7.02,shadow,true);
+    for(const z of [-1.88,.82])box(7.67,5.385,z,1.17,3.31,.14,slate);
+    wallAt(3,6.38,-6.31,7.25,3.73,7.02,shadow,true);
+    openingFloor(2);
+    for(const [x1,x2,z1,z2]of [[-2.27,-2.1,1.26,7.2],[1.93,2.08,.49,7.2],[-6.38,-1.2,.37,.55],[-.2,3.2,.37,.55],[4.24,7.2,.37,.55],[-2.22,-2.05,-6.21,.39],[2.23,2.4,-6.3,-3.21],[-6.33,-.94,-3.2,-3.05],[.2,7.18,-3.2,-3.05]]){
+      slab(x1,x2,z1,z2,3.74,6.72,inner);
+    }
+    for(const x of [-4.29,-.2,4.53]){box(x,4,3.21,2.05,.5,2.31,0xd6cbb9);box(x,4.31,3.31,1.99,.2,1.94,0xf4f0e7);
+      for(const k of [-.45,.45])box(x+k,4.36,2.42,.82,.2,.48,0xe9e6dc);}
+    for(const [x1,x2,z]of [[-2.6,8.05,11.51],[4.61,7.56,-8.18]]){
+      box((x1+x2)/2,4.08,z,x2-x1,.69,.12,stucco);box((x1+x2)/2,4.44,z,x2-x1,.045,.145,slate);
+    }
+    for(const x of [-2.56,8.02]){box(x,4.08,9.42,.105,.69,4.15,stucco);box(x,4.44,9.42,.12,.04,4.16,slate);}
+  }
+  // Double-height stair wall is continuous across both floors.
+  if(full)unit(14,1,8.27,.53,.025);
+  else local(1,8.27,()=>{mark=14; const bot=top?3.74:.025,hh=positions[14].rows[top?2:0]/1000,w=positions[14].w/1000;box(.53,bot+hh/2,0,w,hh,.16,frame);box(.53,bot+hh/2,.083,w-.13,hh-.12,.02,0x799298,1);pins.push({q:1,p:plane(.53,bot+hh/2,8.4,1),id:14});mark=-1;});
+  if(full){
+    for(let j=0;j<=5;j++)box(4.64+j*.58,4.12,-8.1,.046,.84,.043,edge);
+    box(6.08,4.524,-8.1,2.96,.053,.067,edge);
+    for(const x of [4.64,7.54])box(x,4.523,-7.21,.048,.052,1.78,edge);
+    for(let j=0;j<24;j++)box(-6.55+j*.153,5.344,7.336,.079,3.18,.15,oak);
+  }
+  if(full&&!s.noRoof){
+    const x=.41,z=.47,r=8.24,low=7.35,peak=9.105;
+    box(x,7.105,z,16.31,.255,16.15,soffit);
+    box(x,7.265,z,16.61,.145,16.58,edge);
+    box(x,7.339,z,16.62,.036,16.6,0x676964);
+    for(let q=0;q<4;q++){
+      const pt=(u,v,bump=0)=>{const v3=plane(u,low+(peak-low)*v/r+bump,r-v,q);return [v3[0]+x,v3[1],v3[2]+z]};
+      tri(pt(-r,0),pt(r,0),pt(0,r),0x747b7c,4);
+      for(let i=-16;i<=16;i++){
+        const u=i*.491,v=r-Math.abs(u)-.028;
+        quad(pt(u-.022,0,.009),pt(u+.022,0,.009),pt(u+.022,v,.009),pt(u-.022,v,.009),0x404a48);
+      }
+    }
+    for(const [x,z,w,d]of [[7.25,2.4,1.26,.69],[-3.6,-2.8,.89,.79],[-1.64,-3.21,.94,.69]]){
+      box(x,8.24,z,w,2.43,d,stucco);
+      for(let k=0;k<3;k++)box(x,9.38+.099*k,z,w+.15,.054,d+.14,slate);
+    }
+  }
+  return {tris,pins,center:[-1.3,s.level===2?4.1:full?2.85:1.38,.7],size:33};
+}
+
+// Orthographic scene renderer. Same geometry, depth and pick buffers in the browser and in offline previews.
+function projectScene(scene,s,W,H,fast=false){
+  const r=s.yaw,e=s.pitch,ca=Math.cos(r),sa=Math.sin(r),cp=Math.cos(e),sp=Math.sin(e);
+  const negative= -1e5,twilight=s.night,solo=s.detail;
+  const cw=W/2,ch=H*(solo?.49:.485);
+  const ext=solo?Math.min(W*.74/(positions[s.id].w*.001+.16),H*.69/(positions[s.id].h*.001+.14)):Math.min(W/41.8,H/(14+27*sp));
+  const scale=ext*s.zoom;
+  const cx=scene.center[0],cy=scene.center[1],cz=scene.center[2];
+  const proj=([X,Y,Z])=>{
+    const x=X-cx,y=Y-cy,z=Z-cz,d=sa*x+ca*z;
+    return [cw+(x*ca-z*sa)*scale,ch+(sp*d-y*cp)*scale,scale*(cp*d+y*sp)];
+  };
+  const N=W*H,depth=new Float32Array(N).fill(negative),index=new Int32Array(N).fill(-1),pick=new Int16Array(N).fill(-1),img=new Uint8ClampedArray(N*4);
+  function raster(a,b,c,w,h,buf,ids,id){
+    const ax=a[0],ay=a[1],bx=b[0],by=b[1],dx=c[0],dy=c[1];
+    const A=bx-ax,B=by-ay,C=dx-ax,D=dy-ay,det=A*D-B*C;
+    if(Math.abs(det)<.00001)return;
+    const u1=D/det,u2=-C/det,v1=-B/det,v2=A/det;
+    const minX=Math.max(0,Math.ceil(Math.min(ax,bx,dx))),maxX=Math.min(w-1,Math.floor(Math.max(ax,bx,dx)));
+    const minY=Math.max(0,Math.ceil(Math.min(ay,by,dy))),maxY=Math.min(h-1,Math.floor(Math.max(ay,by,dy)));
+    const z0=a[2],zu=b[2]-z0,zv=c[2]-z0;
+    for(let y=minY;y<=maxY;y++){
+      let u=(minX-ax)*u1+(y-ay)*u2,v=(minX-ax)*v1+(y-ay)*v2;
+      for(let x=minX,p=y*w+x;x<=maxX;x++,p++,u+=u1,v+=v1){
+        if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+        const z=z0+zu*u+zv*v;
+        if(z>buf[p]){buf[p]=z;if(ids)ids[p]=id;}
+      }
+    }
+  }
+  const ss=fast?384:1280;
+  const k=ss/(solo?Math.max(positions[s.id].w,positions[s.id].h)*.0022:42);
+  const az=-.74,cs=Math.cos(az),sn=Math.sin(az),elev=.89,cL=Math.cos(elev),sL=Math.sin(elev);
+  const lp=([x,y,z])=>[ss*.5+k*(cs*x-sn*z),ss*.5+k*(sL*(sn*x+cs*z)-cL*(y-cy)),k*(cL*(sn*x+cs*z)+sL*(y-cy))];
+  const shadow=new Float32Array(ss*ss).fill(negative),tris=scene.tris,cols=[];
+  for(let i=0;i<tris.length;i++){
+    const [a,b,c,col,mark,kind]=tris[i];
+    const ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2];
+    let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;
+    const len=Math.hypot(nx,ny,nz)||1;
+    nx/=len;ny/=len;nz/=len;
+    if(nx*sa*cp+ny*sp+nz*ca*cp<0){nx=-nx;ny=-ny;nz=-nz;}
+    const beam=Math.max(0,(nx*sn+nz*cs)*cL+ny*sL);
+    const amb=.68+.18*ny+.045*nz;
+    const aa=amb+.355*beam;
+    cols.push([(col>>16)*aa,(col>>8&255)*aa,(col&255)*aa,kind,nx,ny,nz,mark,beam]);
+    raster(proj(a),proj(b),proj(c),W,H,depth,index,i);
+    if(kind!==1)raster(lp(a),lp(b),lp(c),ss,ss,shadow,null,i);
+  }
+  const sunDepth=(X,Y,Z)=>{
+    const u=ss*.5+k*(cs*X-sn*Z),v=ss*.5+k*(sL*(sn*X+cs*Z)-cL*(Y-cy)),z=k*(cL*(sn*X+cs*Z)+sL*(Y-cy))+.97;
+    if(u<1||v<1||u>=ss-2||v>=ss-2)return 0;
+    const p=(v|0)*ss+(u|0),l=u-(u|0),m=v-(v|0);
+    return ((shadow[p]>z?1-l:0)+(shadow[p+1]>z?l:0))*(1-m)+((shadow[p+ss]>z?1-l:0)+(shadow[p+ss+1]>z?l:0))*m;
+  };
+  const bg=twilight?[41,49,56]:[237,237,232],nightFactor=twilight?.62:1;
+  const sd=Math.max(1,Math.round(scale*.095));
+  const occlusion=(p,z)=>{const d=depth[p]-z;return d>sd*.55&&d<sd*9?.8:d>sd*9&&d<sd*45?.32:0};
+  const sel=s.id;
+  for(let y=0;y<H;y++)for(let x=0,p=y*W;x<W;x++,p++){
+    const idx=index[p],j=p*4;
+    let R,G,B;
+    const gr=fast?0:(((Math.imul(x+163,1299721)^Math.imul(y+23,9283157))>>>6)%17-8)*.23;
+    if(idx===-1){
+      const t=(x/W-.47)**2+(y/H-.47)**2;
+      R=bg[0]+gr+5-17*t;G=bg[1]+gr+5-17*t;B=bg[2]+gr+5-17*t;
+      if(!solo){
+        const dx=(x-cw)/scale,dy=(y-ch)/scale;
+        const forward=(dy+(-.46-cy)*cp)/sp;
+        const xx=cx+ca*dx+sa*forward,zz=cz-sa*dx+ca*forward;
+        const dist=Math.hypot(Math.max(0,Math.abs(xx+2.37)-14.34),Math.max(0,Math.abs(zz-.75)-12.95));
+        const v=dist<5?(twilight?23:31)*Math.exp(-dist*1.63)+(twilight?9:24)*Math.exp(-dist*.62):0;
+        R-=v;G-=v;B-=v*.95;
+      }
+    }else{
+      const c=cols[idx],kind=c[3],mark=c[7],z=depth[p],dx=(x-cw)/scale,dy=(y-ch)/scale,dz=z/scale;
+      const f=dy*sp+dz*cp,xx=cx+ca*dx+sa*f,yy=cy-cp*dy+sp*dz,zz=cz-sa*dx+ca*f;
+      const shade=sunDepth(xx,yy,zz);
+      const ao=fast?0:.042*(occlusion(p+sd,z)+occlusion(p-sd,z)+occlusion(p+W*sd,z)+occlusion(p-W*sd,z));
+      const dark=nightFactor*(1-ao-shade*(twilight?.13:.11+.235*c[8]));
+      R=c[0]*dark;G=c[1]*dark;B=c[2]*dark;
+      if(kind===1){
+        const v=Math.max(0,Math.min(1,(yy-(solo?0:yy>3.55?3.73:0))/3.20));
+        const u=Math.abs(c[4])>.5?zz:xx;
+        const wave=Math.sin(u*3.71+sa*.8)+.7*Math.sin(u*7.8)+.25*Math.sin(u*28);
+        const reflect=6*Math.sin(1.35*u+yy*.75+sa*5)+5*Math.sin(3.5*u+sa)+4*wave;
+        const HZ=Math.min(1,Math.max(0,(v-.46+wave*.075+Math.cos(u*71)*.019)*5));
+        const shadowing=(1-.24*shade);
+        const l=shadowing*(1.06-.43*v);
+        R=(62+45*HZ+reflect)*l;G=(80+49*HZ+reflect)*l;B=(83+54*HZ+reflect)*l;
+        if(twilight){const curtain=8*Math.cos(11*u)+4*Math.sin(22*u);R=194+curtain+42*v;G=132+curtain+40*v;B=76+curtain+30*v;}
+        if(!solo&&mark===sel&&s.labels){R=R*.64+103;G=G*.64+83;B=B*.64+12;}
+      }
+      if(kind===2){R+=gr*5;G+=gr*5;B+=gr*4;}
+      if(kind===3){const l=3*Math.sin(yy*28+xx*3+zz*1.5);R+=l;G+=l;B+=l;}
+      if(kind===4){R+=gr*1.6;G+=gr*1.6;B+=gr*1.6;}
+      R+=gr;G+=gr;B+=gr;
+      if(twilight&&kind!==1){R*=.86;B+=15;G+=4;}
+      pick[p]=mark;
+    }
+    img[j]=R;img[j+1]=G;img[j+2]=B;img[j+3]=255;
+  }
+  // Only place a tag if the actual unit is visible from this viewpoint.
+  const anchors=[];
+  for(const pin of scene.pins){
+    const v=proj(pin.p);let seen=false;
+    const radius=Math.max(3,Math.round(scale*.52));
+    for(let a=-radius;a<=radius&&!seen;a+=Math.max(1,radius/4))for(let b=-radius;b<=radius;b+=Math.max(1,radius/4)){
+      const X=Math.round(v[0]+a),Y=Math.round(v[1]+b);
+      if(X>=0&&Y>=0&&X<W&&Y<H&&pick[Y*W+X]===pin.id){seen=true;break;}
+    }
+    if(seen)anchors.push({x:v[0]/W,y:v[1]/H,id:pin.id});
+  }
+  return {img,pick,W,H,anchors,proj};
+}
+
+function drawElevation(ctx,p,us,dark,width,height,commonScale){
+  const color=dark?'#d9e3de':'#35423f',secondary=dark?'#bac6bf':'#56635e',glass=dark?'#45585b':'#dce8e8';
+  const scale=commonScale||Math.min((width-83)/p.w,(height-50)/p.h),w=scale*p.w,h=scale*p.h,x=(width-w)/2+10,y=(height-h)/2+12;
+  ctx.clearRect(0,0,width,height);ctx.save();ctx.font='500 12px GolosF22, Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const line=(x,y,a,b)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()};
+  ctx.strokeStyle=secondary;ctx.lineWidth=.75;ctx.fillStyle=color;
+  line(x,y-4,x,y-13);line(x+w,y-4,x+w,y-13);line(x,y-9,x+w,y-9);
+  line(x-5,y,x-15,y);line(x-5,y+h,x-15,y+h);line(x-10,y,x-10,y+h);
+  for(const [a,b] of [[x,y-9],[x+w,y-9],[x-10,y],[x-10,y+h]])line(a-2.7,b+2.7,a+2.7,b-2.7);
+  ctx.fillText(dim(p.w,us),x+w/2,y-19);
+  ctx.save();ctx.translate(x-22,y+h/2);ctx.rotate(-Math.PI/2);ctx.fillText(dim(p.h,us),0,0);ctx.restore();
+  ctx.lineWidth=1.65;ctx.fillStyle=glass;ctx.strokeStyle=color;ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);
+  ctx.lineWidth=1;
+  let u=x;
+  for(let j=0;j<p.widths.length;j++){
+    const ww=p.widths[j]*scale,zz=ww*.5;
+    if(j)line(u,y,u,y+h);
+    if(ww>7)ctx.strokeRect(u+2.7,y+2.7,ww-5.4,h-5.4);
+    if(p.active===j){
+      const mid=y+h*.5;
+      if(p.type===sliding){
+        const sign=p.active===0?1:-1,b=u+zz+sign*ww*.235;
+        ctx.lineWidth=1.8;line(u+zz-sign*ww*.22,mid,b,mid);line(b-sign*5,mid-4,b,mid);line(b-sign*5,mid+4,b,mid);
+      }else{
+        const l=p.i===8||p.i===15,a=l?u+3:u+ww-3,b=l?u+ww-3:u+3;
+        ctx.setLineDash([4,3]);line(b,y+3,a,mid);line(a,mid,b,y+h-3);
+        if(p.type===vent){ctx.setLineDash([1.5,2.7]);line(u+3,y+3,u+zz,y+h-3);line(u+zz,y+h-3,u+ww-3,y+3);}
+        ctx.setLineDash([]);
+      }
+    }else if(p.i===14){
+      ctx.fillStyle=secondary;ctx.fillRect(x,y+h*p.rows[2]/p.h,w,h*p.rows[1]/p.h);
+    }else if(ww>12){line(u+zz-3,y+h/2,u+zz+3,y+h/2);line(u+zz,y+h/2-3,u+zz,y+h/2+3)}
+    u+=ww;
+  }
+  ctx.restore();
+}
+
+function getPins(render,width,height,selected){
+  const result=[],dw=width<560?37:43;
+  const anchors=render.anchors.slice().sort((a,b)=>(b.id===selected)-(a.id===selected)||a.x-b.x);
+  for(const a of anchors){
+    const x=Math.round(a.x*width),y=Math.round(a.y*height);
+    if(x<dw*.55||x>width-dw*.55||y<68||y>height-54)continue;
+    let spots=[0,-28,28,-55,55];
+    if(width<530&&a.id!==selected)spots=[0,-26,26];
+    for(const dy of spots){
+      if(y+dy<65||y+dy>height-(width<560?97:64))continue;
+      if(result.some(v=>Math.abs(x-v.x)<dw+3&&Math.abs(y+dy-v.y)<29))continue;
+      result.push({id:a.id,x,y:y+dy,dy});break;
+    }
+  }
+  return result;
+}
+
+const app=document.getElementById('el-f22'), el=k=>app.querySelector('#ef-'+k), each=(q,cb)=>app.querySelectorAll(q).forEach(cb);
+const canvas=el('canvas'),ctx=canvas.getContext('2d',{alpha:false}),stage=el('stage');
+const darkQuery=window.matchMedia('(prefers-color-scheme: dark)'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const iconNames={left:'rotate-ccw',right:'rotate-cw',prev:'chevron-left',next:'chevron-right',plus:'plus',minus:'minus',tags:'tags',moon:'moon',sun:'sun',reset:'scan',x:'x',download:'download',expand:'move-diagonal-2',door:'door-open',list:'list',eye:'eye'};
+function icons(){
+  each('[data-ico]',node=>{
+    const name=node.dataset.ico;if(node.dataset.done===name)return;
+    node.dataset.done=name;node.innerHTML=iconMarkup[name]||'';
+  });
+}
+const start={id:5,level:0,yaw:.55,pitch:.255,zoom:1,labels:true,night:false,noRoof:false,finish:0,detail:false,us:false,open:0,tilt:false};
+const s={...start};let page='project',lastRender=null,lastScene=null,lastKey='',highFrame=0,animation=0,waitForPaint=false;
+const cameraHome=()=>{s.zoom=1;s.yaw=s.detail?.3:.55;s.pitch=s.detail?.13:s.level===0?(s.noRoof?.77:.255):.91};
+const stateKey=()=>[s.id,s.level,s.finish,s.detail,s.open,s.tilt,s.noRoof,s.night,s.labels].join('-');
+function showSketch(){
+  const c=el('sketch'),box=c.getBoundingClientRect();if(!box.width)return;
+  const w=box.width,h=box.height,scale=2;
+  c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+  const pen=c.getContext('2d');pen.scale(scale,scale);
+  drawElevation(pen,positions[s.id],s.us,darkQuery.matches,w,h);
+  c.setAttribute('aria-label',positions[s.id].mark+' · вид снаружи · '+sizeText(positions[s.id],s.us));
+}
+function tagLayout(render,w,h){
+  const html=!s.detail&&s.labels?getPins(render,w,h,s.id).map(v=>
+    (v.dy?'<span class="ef-lead" style="left:'+v.x+'px;top:'+Math.min(v.y,v.y-v.dy)+'px;height:'+Math.abs(v.dy)+'px"></span>':'')+
+    '<button class="ef-pin" data-id="'+v.id+'" style="left:'+v.x+'px;top:'+v.y+'px" aria-label="Выбрать '+positions[v.id].mark+'" aria-pressed="'+(s.id===v.id)+'">'+positions[v.id].mark+'</button>').join(''):'';
+  if(el('pins').innerHTML!==html)el('pins').innerHTML=html;
+}
+function render(fast=false){
+  if(page!=='project')return;
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  const density=fast?Math.min(1,520/w,390/h):Math.min(2,1750/w,1400/h,Math.sqrt(1460000/(w*h)));
+  const rw=Math.max(1,Math.round(w*density)),rh=Math.max(1,Math.round(h*density));
+  const key=stateKey();if(key!==lastKey){lastScene=makeScene(s);lastKey=key}
+  const r=projectScene(lastScene,s,rw,rh,fast);
+  if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh}
+  const frame=ctx.createImageData(rw,rh);frame.data.set(r.img);ctx.putImageData(frame,0,0);
+  lastRender=r;
+  if(fast)el('pins').replaceChildren();else tagLayout(r,w,h);
+}
+let fullPaint=false;
+function queue(fast=false){
+  fullPaint=fullPaint||!fast;
+  clearTimeout(highFrame);
+  if(!waitForPaint){waitForPaint=true;requestAnimationFrame(()=>{waitForPaint=false;const low=!fullPaint;fullPaint=false;render(low)})}
+  if(fast)highFrame=setTimeout(()=>render(),135);
+}
+function resetMotion(){animation++;s.tilt=false;s.open=0}
+function move(kind){
+  if(positions[s.id].active===-1)return;
+  const tilt=kind==='tilt',target=s.open>0&&s.tilt===tilt?0:1;
+  if(stage.getBoundingClientRect().bottom<135)stage.scrollIntoView({block:'start'});
+  const serial=++animation;
+  const begin=(to,then)=>{
+    const from=s.open,t0=performance.now();
+    function next(t){
+      if(serial!==animation)return;
+      const progress=reduce.matches?1:Math.min(1,Math.max(0,(t-t0)/540));
+      s.open=from+(to-from)*(progress*progress*(3-2*progress));render(progress<1);
+      if(progress<1)requestAnimationFrame(next);else {s.open=to;if(then)then();else updateActions()}
+    }
+    requestAnimationFrame(next);
+  };
+  const go=()=>{s.tilt=tilt;begin(target)};
+  if(s.open>0&&s.tilt!==tilt)begin(0,go);else go();
+}
+function updateActions(){
+  const p=positions[s.id];
+  const text=p.type===door?'Открыть дверь':p.type===sliding?'Сдвинуть панель':'Открыть створку';
+  const primary='<button class="ef-primary" id="ef-detail"><span data-ico="expand"></span>'+(s.detail?'Показать на вилле':'Рассмотреть в 3D')+'</button>';
+  const toggle=p.active===-1?'':'<div class="ef-inline"><button class="ef-outline" data-move="turn">'+(s.open>.5&&!s.tilt?'Закрыть':text)+'</button>'+(p.type===vent?'<button class="ef-outline" data-move="tilt">'+(s.open>.5&&s.tilt?'Закрыть':'Откинуть')+'</button>':'')+'</div>';
+  const name=app.contains(document.activeElement)?document.activeElement.dataset.move:'';
+  el('actions').innerHTML=primary+toggle;
+  if(name)el('actions').querySelector('[data-move="'+name+'"]')?.focus({preventScroll:true});
+  icons();
+}
+function update(){
+  const p=positions[s.id];
+  el('select').value=s.id;
+  el('title').textContent=s.detail?p.mark:'Villa F22';
+  el('sub').textContent=s.detail?'Отдельная конструкция':s.level===0?(s.noRoof?'Верхний этаж без крыши':'3D-модель · 17 марок'):'Этаж '+s.level+' · вид в разрезе';
+  el('floor').textContent=floorOf(p);
+  el('name').textContent=p.type;el('system').textContent='Демонстрационные размеры';
+  el('finish-name').textContent=finishes[s.finish][0];
+  el('unit').textContent=s.us?'Дюймы → мм':'мм → дюймы';
+  stage.classList.toggle('ef-dusk',s.night);
+  el('light').setAttribute('aria-pressed',s.night);el('light').setAttribute('aria-label',s.night?'Дневной свет':'Вечерний свет');
+  el('light').firstElementChild.dataset.ico=s.night?'sun':'moon';
+  el('marks').setAttribute('aria-pressed',s.labels);el('marks').hidden=s.detail;
+  el('levels').hidden=s.detail;el('return').hidden=!s.detail;
+  each('[data-level]',b=>b.setAttribute('aria-pressed',Number(b.dataset.level)===s.level&&!s.noRoof));
+  el('roof').setAttribute('aria-pressed',s.noRoof);
+  each('[data-finish]',b=>b.setAttribute('aria-pressed',Number(b.dataset.finish)===s.finish));
+  const stats=[['Габарит модели',sizeText(p,s.us)],['Площадь по раме',areaText(p.area,s.us)],['Механизм',operation(p)]];
+  el('data').innerHTML=stats.map(([k,v])=>'<div class="ef-stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  el('callout').textContent=p.lesson;
+  el('total').textContent='Размеры и отделка условные';
+  app.querySelector('.ef-hint').textContent=s.detail?'Потяни, чтобы повернуть конструкцию':'Потяни, чтобы повернуть дом';
+  updateActions();showSketch();queue();
+}
+function selectPosition(id,recenter=true){
+  if(!positions[id])return;
+  resetMotion();s.id=id;
+  const f=positions[id].floor;
+  if(f&&s.level&&f!==s.level)s.level=f;
+  if(recenter){
+    const side=surface(id)[1];
+    s.yaw=s.detail?.28:side*Math.PI/2+(side===1||side===3?-.3:.21);
+    s.pitch=s.detail?.13:(s.level!==0?.5:.126);s.zoom=1;
+    if(id===7&&!s.detail){s.yaw=.04;s.pitch=s.level===1?.58:.065}
+  }
+  if(page!=='project')go('project');else update();
+}
+function cycle(dir){selectPosition((s.id+dir+positions.length)%positions.length)}
+function inspect(){
+  if(s.detail){s.detail=false;selectPosition(s.id)}
+  else {s.detail=true;cameraHome();update()}
+  if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:'start'});
+}
+function showSchedule(){
+  const cell=p=>'<tr data-row="'+p.i+'"><td><button data-choose="'+p.i+'">'+p.mark+'</button> '+(p.qty===2?'× 2':'')+'</td><td>'+sizeText(p,s.us)+'</td><td>'+p.type+'</td><td>'+floorOf(p)+'</td></tr>';
+  el('schedule').innerHTML='<h2>Все окна и двери</h2><p>Выбери марку, чтобы увидеть её на вилле. Размеры указаны для демонстрации.</p><table class="ef-table"><thead><tr><th>Марка</th><th>Габарит модели</th><th>Конструкция</th><th>Этаж</th></tr></thead><tbody>'+positions.map(cell).join('')+'</tbody></table>';
+}
+let compare=[5,13];
+function compareDraw(){
+  if(page!=='compare')return;
+  const items=compare.map(i=>positions[i]);
+  const cells=[...el('compare').querySelectorAll('canvas')];
+  if(cells.length!==2)return;
+  const w=Math.min(...cells.map(c=>c.getBoundingClientRect().width)),h=cells[0].getBoundingClientRect().height;
+  if(!w||!h)return;
+  const scale=Math.min((w-(w<200?58:85))/Math.max(...items.map(p=>p.w)),(h-62)/Math.max(...items.map(p=>p.h)));
+  cells.forEach((c,i)=>{c.width=w*2;c.height=h*2;const pen=c.getContext('2d');pen.scale(2,2);drawElevation(pen,items[i],s.us,darkQuery.matches,w,h,scale)});
+}
+function compareNow(){
+  const items=compare.map(i=>positions[i]),[a,b]=items;
+  const fields=[['Открывание',operation],['Ширина',p=>dim(p.w,s.us)+(s.us?'':' мм')],['Высота',p=>dim(p.h,s.us)+(s.us?'':' мм')],['Площадь по раме',p=>areaText(p.area,s.us)],['Этаж',floorOf]];
+  el('compare').innerHTML='<h2>Сравнение конструкций</h2><p>Оба эскиза в одном масштабе, вид с улицы. Размеры демонстрационные.</p><div class="ef-pair">'+items.map((p,k)=>'<div><select data-pair="'+k+'" aria-label="'+(k?'Вторая':'Первая')+' марка">'+positions.map(x=>'<option value="'+x.i+'" '+(p===x?'selected ':'')+(x===items[1-k]?'disabled':'')+'>'+x.mark+'</option>').join('')+'</select><canvas aria-label="Схема '+p.mark+'"></canvas><button data-choose="'+p.i+'">На фасаде ↗</button></div>').join('')+'</div>'+
+    '<div class="ef-compare-grid">'+fields.map(([label,val])=>'<div class="ef-diff'+(val(a)===val(b)?'':' ef-highlight')+'"><span>'+label+'</span><b>'+val(a)+'</b><b>'+val(b)+'</b></div>').join('')+'</div>'+
+    '<p class="ef-delta">'+(Math.abs(b.area-a.area)<.001?'Площади по раме совпадают.':'Площадь '+(b.area>a.area?b:a).mark+' больше на '+areaText(Math.abs(b.area-a.area),s.us)+'.')+'</p>';
+  each('[data-pair]',e=>e.onchange=()=>{const k=Number(e.dataset.pair);compare[k]=Number(e.value);compareNow();el('compare').querySelector('[data-pair="'+k+'"]').focus({preventScroll:true})});
+  compareDraw();
+}
+function go(name){
+  if(!['project','schedule','compare'].includes(name))return;
+  if(name==='compare'&&page!=='compare')compare=[s.id,s.id===5?13:5];
+  page=name;each('[data-route]',b=>b.setAttribute('aria-pressed',b.dataset.route===page));
+  for(const t of ['project','schedule','compare'])el(t).hidden=t!==page;
+  if(name==='compare')compareNow();
+  if(name==='schedule')showSchedule();
+
+
+  if(name==='project')update();
+  if(app.getBoundingClientRect().top<0)app.scrollIntoView({block:'start',behavior:'instant'});
+}
+function save(url,name){
+  const a=document.createElement('a');a.download=name;a.href=url;a.style.display='none';app.appendChild(a);a.click();a.remove();
+}
+function switchLevel(level,roofOff=false){
+  s.level=level;s.noRoof=roofOff;s.detail=false;resetMotion();
+  if(level&&positions[s.id].floor&&positions[s.id].floor!==level)s.id=level===1?5:13;
+  cameraHome();update();
+}
+function camera(axis){
+  if(axis==='plus'||axis==='minus')s.zoom=Math.min(3.3,Math.max(.58,s.zoom*(axis==='plus'?1.18:1/1.18)));
+  else if(axis==='reset')cameraHome();
+  else s.yaw+=axis==='left'?-.48:.48;
+  queue();
+}
+el('select').innerHTML=positions.map(p=>'<option value="'+p.i+'">'+p.mark+'</option>').join('');
+el('finishes').innerHTML=finishes.map(([n,hex],i)=>'<button aria-label="'+n+'" data-finish="'+i+'" title="'+n+'" style="--finish:#'+hex.toString(16).padStart(6,'0')+'"></button>').join('');
+el('select').onchange=e=>selectPosition(Number(e.target.value));
+app.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button){const row=event.target.closest('[data-row]');if(row){s.detail=false;s.level=0;s.noRoof=false;s.labels=true;selectPosition(Number(row.dataset.row))}return}
+  const d=button.dataset;
+  if(d.route){go(d.route);return}
+  if(d.id!==undefined){selectPosition(Number(d.id),false);return}
+  if(d.choose!==undefined){s.detail=false;s.level=0;s.noRoof=false;s.labels=true;selectPosition(Number(d.choose));return}
+  if(d.level!==undefined){switchLevel(Number(d.level));return}
+  if(d.finish!==undefined){s.finish=Number(d.finish);update();return}
+  if(d.cam){camera(d.cam);return}
+  if(d.move){move(d.move);return}
+  switch(button.id){
+    case 'ef-prev':cycle(-1);break;
+    case 'ef-next':cycle(1);break;
+    case 'ef-unit':s.us=!s.us;update();break;
+    case 'ef-roof':switchLevel(0,!s.noRoof);break;
+    case 'ef-light':s.night=!s.night;update();break;
+    case 'ef-marks':s.labels=!s.labels;update();break;
+    case 'ef-detail':case 'ef-return':inspect();break;
+    case 'ef-info':case 'ef-source':el('about').showModal();break;
+    case 'ef-saveimage':{
+      render();const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
+      const g=c.getContext('2d');g.drawImage(canvas,0,0);g.fillStyle=s.night?'#fff':'#182219';g.font='600 '+Math.round(c.width/39)+'px GolosF22, Arial';g.fillText('ELWIDO  /  Villa F22   ·   '+positions[s.id].mark,c.width*.038,c.height*.08);
+      g.font=Math.round(c.width/55)+'px GolosF22, Arial';g.fillText('Демонстрационная модель',c.width*.038,c.height*.94);
+      save(c.toDataURL('image/png'),'ELWIDO-F22-'+positions[s.id].mark+'.png');break;
+    }
+  }
+});
+let grab=null;
+const pointers=new Map();
+function pairDist(){const [a,b]=[...pointers.values()];return Math.hypot(b[0]-a[0],b[1]-a[1])}
+canvas.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  grab={x:e.clientX,y:e.clientY,yaw:s.yaw,pitch:s.pitch,zoom:s.zoom,pinch:pointers.size===2?pairDist():0,moved:pointers.size>1};
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!grab||!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pointers.size===2){s.zoom=Math.min(3.3,Math.max(.58,grab.zoom*pairDist()/Math.max(grab.pinch,1)));queue(true);return}
+  if(grab.pinch)return;
+  const dx=e.clientX-grab.x,dy=e.clientY-grab.y;if(!grab.moved&&Math.hypot(dx,dy)<4)return;
+  s.yaw=grab.yaw-dx*5/stage.clientWidth;s.pitch=Math.max(.065,Math.min(1.485,grab.pitch+dy*2/stage.clientHeight));grab.moved=true;queue(true);
+});
+function release(e){
+  pointers.delete(e.pointerId);if(!grab)return;
+  if(!grab.moved&&lastRender&&e.type==='pointerup'&&!s.detail){
+    const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*lastRender.W/r.width),y=Math.floor((e.clientY-r.top)*lastRender.H/r.height);
+    const id=lastRender.pick[y*lastRender.W+x];if(id>=0)selectPosition(id,false);
+  }
+  if(!pointers.size){grab=null;queue()}
+}
+canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+canvas.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();s.zoom=Math.max(.58,Math.min(3.3,s.zoom*Math.exp(-e.deltaY*.001)));queue(true)},{passive:false});
+const observer=new ResizeObserver(()=>{if(page==='project'){showSketch();queue()}else if(page==='compare')compareDraw()});observer.observe(stage);observer.observe(el('sketch'));observer.observe(el('compare'));
+if(document.fonts)document.fonts.ready.then(showSketch);
+darkQuery.addEventListener?.('change',()=>{showSketch();compareDraw()});
+update();
+canvas.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const key={ArrowLeft:'left',ArrowRight:'right','+':'plus','=':'plus','-':'minus',Home:'reset'}[e.key];
+  if(key){e.preventDefault();camera(key)}
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();s.pitch=Math.max(.065,Math.min(1.485,s.pitch+(e.key==='ArrowUp'?.12:-.12)));queue()}
+});
+
+})();
+</script>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body></html>
